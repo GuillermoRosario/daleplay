@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>G.ART Intro Session — Dale Play</title>
+<meta name="description" content="Sesión gratuita de 2-4 horas. Ventas, Mercadeo y Publicidad Digital. G.ART Marketing Bootcamp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--dark:#111;--card:#181818;--card2:#202020;--border:rgba(255,255,255,0.07);--red:#E31E24;--red2:#FF3B41;--red-dim:rgba(227,30,36,0.1);--white:#fff;--off:#ccc;--gray:#666;--green:#1DB954;--fd:'Bebas Neue',sans-serif;--fb:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6}
+.container{max-width:1000px;margin:0 auto;padding:0 1.5rem}
+.section{padding:5rem 0}.section-sm{padding:3rem 0}
+.label{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:.7rem}
+.title{font-family:var(--fd);font-size:clamp(2rem,5vw,3.2rem);letter-spacing:.03em;line-height:1;color:var(--white);margin-bottom:1.2rem}
+.title span{color:var(--red)}
+.lead{font-size:1rem;font-weight:300;color:var(--off);line-height:1.75;max-width:580px}
+.red-line{width:48px;height:3px;background:var(--red);margin-bottom:1.5rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem;background:rgba(8,8,8,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--fd);font-size:1.35rem;letter-spacing:.12em;color:var(--white)}
+.nav-logo em{font-style:normal;color:var(--red)}
+.nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none}
+.nav-links a{font-size:.8rem;font-weight:500;letter-spacing:.06em;color:var(--off);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-btn{background:var(--red);color:var(--white);font-family:var(--fb);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1.3rem;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.nav-btn:hover{background:var(--red2)}
+@media(max-width:640px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 1.5rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(227,30,36,.14) 0%,transparent 70%),var(--black)}
+.hero-bg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,.018) 60px,rgba(255,255,255,.018) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,.018) 60px,rgba(255,255,255,.018) 61px)}
+.hero-inner{position:relative;z-index:2;max-width:800px}
+.hero-collab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);margin-bottom:1.4rem;opacity:0;animation:fadeUp .5s .1s forwards}
+.free-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.35);color:var(--green);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.4rem 1rem;margin-bottom:2rem;opacity:0;animation:fadeUp .5s .2s forwards}
+.free-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite}
+.hero h1{font-family:var(--fd);font-size:clamp(5rem,16vw,11rem);line-height:.88;letter-spacing:.02em;color:var(--white);opacity:0;animation:fadeUp .6s .3s forwards}
+.hero h1 em{font-style:normal;color:var(--red);display:block}
+.hero-sub{margin:1.8rem auto 0;font-size:clamp(.95rem,2.2vw,1.15rem);font-weight:300;color:var(--off);line-height:1.7;max-width:560px;opacity:0;animation:fadeUp .6s .45s forwards}
+.pillars{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1.8rem;opacity:0;animation:fadeUp .6s .55s forwards}
+.pillar-tag{border:1px solid rgba(227,30,36,.4);color:var(--off);font-size:.78rem;font-weight:500;letter-spacing:.05em;padding:.38rem .9rem}
+.hero-meta{margin-top:1.2rem;font-size:.8rem;color:var(--gray);opacity:0;animation:fadeUp .6s .6s forwards}
+.hero-cta-wrap{margin-top:2.5rem;opacity:0;animation:fadeUp .6s .7s forwards}
+.btn{display:inline-block;font-family:var(--fb);font-weight:700;font-size:.92rem;letter-spacing:.09em;text-transform:uppercase;padding:1rem 2.4rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s}
+.btn-red{background:var(--red);color:var(--white)}.btn-red:hover{background:var(--red2)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.25)}.btn-outline:hover{border-color:var(--white)}
+.btn-green{background:var(--green);color:var(--white)}.btn-green:hover{background:#1ed760}
+.hero-note{margin-top:.7rem;font-size:.72rem;color:var(--gray)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);opacity:0;animation:fadeUp .6s 1.2s forwards}
+.scroll-hint::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,var(--gray),transparent)}
+
+/* WHAT IS */
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;margin-top:2.5rem}
+@media(max-width:680px){.what-grid{grid-template-columns:1fr;gap:2rem}}
+.quote-block{border-left:3px solid var(--red);padding:1.4rem 1.6rem;background:var(--card);font-size:.97rem;line-height:1.7;color:var(--off);font-style:italic}
+.quote-block strong{color:var(--white);font-style:normal}
+.live-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--card2);border:1px solid var(--border);color:var(--green);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .9rem;margin-top:1.5rem}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite}
+
+/* AGENDA */
+.agenda-section{background:var(--dark)}
+.agenda-table{width:100%;border-collapse:collapse;margin-top:2.5rem}
+.agenda-table th{background:var(--card2);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);padding:.9rem 1.2rem;text-align:left;border-bottom:1px solid var(--border)}
+.agenda-table td{padding:1rem 1.2rem;border-bottom:1px solid var(--border);vertical-align:top;font-size:.88rem;color:var(--off);line-height:1.55}
+.agenda-table tr:hover td{background:rgba(255,255,255,.02)}
+.agenda-table td:first-child{font-weight:700;color:var(--white);white-space:nowrap;width:110px}
+.agenda-table td:nth-child(2){color:var(--red);font-weight:600;white-space:nowrap;width:90px}
+.agenda-table td strong{color:var(--white)}
+@media(max-width:520px){.agenda-table td:nth-child(2),.agenda-table th:nth-child(2){display:none}}
+
+/* OUTCOMES */
+.outcomes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;margin-top:2.5rem;background:var(--border);border:1px solid var(--border)}
+.outcome-card{background:var(--dark);padding:1.8rem 1.5rem;position:relative;transition:background .2s}
+.outcome-card:hover{background:var(--card)}
+.outcome-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.outcome-card:hover::before{transform:scaleX(1)}
+.outcome-num{font-family:var(--fd);font-size:2.5rem;line-height:1;color:rgba(227,30,36,.15);margin-bottom:.8rem}
+.outcome-text{font-size:.9rem;line-height:1.6;color:var(--off)}
+.outcome-text strong{color:var(--white)}
+
+/* INSTRUCTORS */
+.instructors-section{background:var(--dark)}
+.instructors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem}
+.instructor-card{background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden}
+.instructor-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red)}
+.instructor-avatar{width:64px;height:64px;border-radius:50%;background:var(--card2);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.instructor-name{font-family:var(--fd);font-size:1.4rem;letter-spacing:.05em;color:var(--white);margin-bottom:.2rem}
+.instructor-role{font-size:.75rem;color:var(--red);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.instructor-bio{font-size:.87rem;color:var(--off);line-height:1.65}
+
+/* JOURNEY */
+.journey-section{background:var(--black)}
+.journey-track{display:flex;align-items:stretch;margin-top:2.5rem;overflow-x:auto;gap:0}
+.journey-step{flex:1;min-width:130px;padding:1.6rem 1.2rem;text-align:center;background:var(--card);border:1px solid var(--border);border-right:none}
+.journey-step:last-child{border-right:1px solid var(--border)}
+.journey-step.active{background:rgba(227,30,36,.08);border-color:rgba(227,30,36,.4)}
+.journey-arrow{display:flex;align-items:center;justify-content:center;width:32px;flex-shrink:0;color:var(--red);font-size:1rem;opacity:.6;background:var(--dark)}
+.step-price{font-family:var(--fd);font-size:1.7rem;line-height:1;color:rgba(255,255,255,.3);margin-bottom:.4rem}
+.step-price.free{color:var(--green)!important}
+.step-name{font-size:.72rem;color:var(--gray);line-height:1.4}
+.step-link{display:inline-block;margin-top:.3rem;color:var(--red);font-size:.68rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(227,30,36,.3)}
+.step-link:hover{color:var(--red2)}
+
+/* FAQ */
+.faq-section{background:var(--dark)}
+.faq-list{margin-top:2rem}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;cursor:pointer;font-family:var(--fb);font-size:.95rem;font-weight:500;color:var(--white);text-align:left;gap:1rem}
+.faq-q:hover{color:var(--red)}
+.faq-icon{width:24px;height:24px;flex-shrink:0;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--red);transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s;font-size:.88rem;color:var(--off);line-height:1.75}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.2rem}
+
+/* CONTACT BOOTCAMP */
+.contact-bootcamp{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--red);padding:3rem 2rem;text-align:center;margin-top:2rem}
+.contact-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-prices{margin-top:1.2rem;font-size:.75rem;color:var(--gray);letter-spacing:.05em}
+
+/* FORM */
+.form-section{background:var(--black);border-top:1px solid var(--border);position:relative}
+.form-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,var(--red) 50%,transparent 100%)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:720px){.form-grid{grid-template-columns:1fr;gap:2.5rem}}
+.form-perks{list-style:none;margin-top:1.8rem;display:flex;flex-direction:column;gap:.75rem}
+.form-perks li{display:flex;align-items:flex-start;gap:.7rem;font-size:.88rem;color:var(--off);line-height:1.4}
+.form-perks li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:.05rem}
+.form-card{background:var(--card);border:1px solid var(--border);padding:2.2rem}
+.form-card h3{font-family:var(--fd);font-size:1.8rem;letter-spacing:.05em;color:var(--white);margin-bottom:.3rem}
+.form-subtitle{font-size:.82rem;color:var(--gray);margin-bottom:2rem}
+.field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem}
+label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500}
+input,select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:var(--fb);font-size:.95rem;padding:.8rem 1rem;outline:none;transition:border .2s;width:100%;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--red);background:rgba(227,30,36,.04)}
+input::placeholder{color:rgba(255,255,255,.2)}
+select option{background:var(--dark);color:var(--white)}
+.select-wrap{position:relative}
+.select-wrap::after{content:'▾';position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--red);pointer-events:none;font-size:.85rem}
+.btn-submit{width:100%;background:var(--red);color:var(--white);font-family:var(--fb);font-weight:700;font-size:.95rem;letter-spacing:.09em;text-transform:uppercase;padding:1rem;border:none;cursor:pointer;margin-top:.5rem;transition:background .2s,transform .1s}
+.btn-submit:hover{background:var(--red2)}
+.btn-submit:active{transform:scale(.99)}
+.form-note{margin-top:.8rem;font-size:.7rem;color:var(--gray);text-align:center}
+.success-msg{display:none;text-align:center;padding:2rem 0}
+.success-msg .icon{font-size:2.5rem;margin-bottom:1rem}
+.success-msg h3{font-family:var(--fd);font-size:2rem;color:var(--red);margin-bottom:.5rem}
+.success-msg p{color:var(--off);font-size:.9rem;line-height:1.7}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:3rem 1.5rem 2rem}
+.footer-inner{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-start}
+.footer-logo{font-family:var(--fd);font-size:1.6rem;letter-spacing:.1em;color:var(--white);margin-bottom:.4rem}
+.footer-logo em{font-style:normal;color:var(--red)}
+.footer-brand p{font-size:.8rem;color:var(--gray);line-height:1.6}
+.footer-col h4{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);margin-bottom:.8rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col a{font-size:.85rem;color:var(--off);text-decoration:none;transition:color .2s}
+.footer-col a:hover{color:var(--red)}
+.footer-col p{font-size:.85rem;color:var(--off);line-height:1.8}
+.footer-bottom{max-width:1000px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--gray)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">G.<em>ART</em> MEDIA</div>
+  <ul class="nav-links">
+    <li><a href="#programa">Programa</a></li>
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#instructores">Instructores</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="nav-btn" href="#registro">Reserva Gratis</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="hero-collab">G.ART Media &middot; CAMINO &middot; Espacio A</p>
+    <div class="free-badge"><div class="free-dot"></div>100% Gratis &middot; Cupos Limitados</div>
+    <h1>Dale<em>Play.</em></h1>
+    <p class="hero-sub">Una sesi&oacute;n intensiva de 2&ndash;4 horas donde aprendes Ventas, Mercadeo y Publicidad Digital &mdash; con ejercicios reales, en vivo, desde el primer minuto.</p>
+    <div class="pillars">
+      <span class="pillar-tag">&#x1F4BC; Ventas</span>
+      <span class="pillar-tag">&#x1F4E3; Mercadeo</span>
+      <span class="pillar-tag">&#x1F4F2; Publicidad Digital</span>
+    </div>
+    <p class="hero-meta">Sesi&oacute;n virtual en vivo &middot; 2&ndash;4 horas &middot; Completamente gratuita</p>
+    <div class="hero-cta-wrap">
+      <a class="btn btn-red" href="#registro">Reserva Tu Lugar Gratis &rarr;</a>
+      <p class="hero-note">Cupos limitados &mdash; reg&iacute;strate para asegurar el tuyo</p>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- QUE ES -->
+<section class="section" id="programa">
+  <div class="container">
+    <p class="label reveal">El programa</p>
+    <div class="red-line reveal"></div>
+    <h2 class="title reveal">&iquest;Qu&eacute; es la <span>Intro Session?</span></h2>
+    <div class="what-grid">
+      <div>
+        <p class="lead reveal">No es un webinar. No es una clase magistral. Es una sesi&oacute;n de trabajo real donde cada participante ejecuta ejercicios aplicados y sale con resultados concretos en la mano.</p>
+        <p class="lead reveal" style="margin-top:1rem;">Dise&ntilde;ada para darte una experiencia directa de la metodolog&iacute;a G.ART antes de que decidas continuar con el Bootcamp completo.</p>
+        <div class="live-pill reveal"><div class="live-dot"></div>Sesiones en vivo &middot; Inscripci&oacute;n abierta</div>
+      </div>
+      <div class="quote-block reveal">"En 2&ndash;4 horas puedes construir tu propuesta de valor, crear tu pitch, practicar en parejas, hacer una simulaci&oacute;n tipo cliente y recibir feedback en vivo. <strong>Todos salen habiendo presentado, vendido o defendido una idea.</strong>"</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="section agenda-section" id="agenda">
+  <div class="container">
+    <p class="label reveal">Lo que vas a hacer</p>
+    <div class="red-line reveal"></div>
+    <h2 class="title reveal">La Agenda de la <span>Sesi&oacute;n</span></h2>
+    <p class="lead reveal">Cada bloque combina explicaci&oacute;n breve + ejercicio aplicado. No hay teor&iacute;a sin pr&aacute;ctica.</p>
+    <table class="agenda-table reveal">
+      <thead><tr><th>Bloque</th><th>Tiempo</th><th>&iquest;Qu&eacute; har&aacute;s?</th></tr></thead>
+      <tbody>
+        <tr><td>Intro</td><td>10&ndash;15 min</td><td>Bienvenida, din&aacute;mica y presentaci&oacute;n del m&eacute;todo. Entiendes exactamente qu&eacute; vas a construir.</td></tr>
+        <tr><td>&#x1F4BC; Ventas</td><td>40&ndash;50 min</td><td><strong>Construyes tu propuesta de valor &middot; Creas tu pitch de 60 seg &middot; Practicas en parejas &middot; Simulaci&oacute;n tipo cliente &middot; Feedback en vivo.</strong></td></tr>
+        <tr><td>&#x1F4E3; Mercadeo</td><td>40&ndash;50 min</td><td><strong>Eval&uacute;as tu perfil digital &middot; Defines tu cliente ideal &middot; Dise&ntilde;as un mensaje que conecta &middot; Conviertes tus redes en portafolio activo.</strong></td></tr>
+        <tr><td>&#x1F4F2; Publicidad</td><td>30&ndash;40 min</td><td><strong>Org&aacute;nico vs pagado &middot; Qu&eacute; necesitas ANTES de anunciarte &middot; C&oacute;mo funciona Meta Ads &middot; Cu&aacute;nto invertir para empezar.</strong></td></tr>
+        <tr><td>&#x1F3AF; Cierre</td><td>15 min</td><td>Q&amp;A en vivo &middot; Retroalimentaci&oacute;n &middot; Presentaci&oacute;n del Bootcamp completo y pr&oacute;ximos pasos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="section">
+  <div class="container">
+    <p class="label reveal">Resultados</p>
+    <div class="red-line reveal"></div>
+    <h2 class="title reveal">Lo que te llevas al <span>salir</span></h2>
+    <p class="lead reveal">No hay forma de salir igual que entraste.</p>
+    <div class="outcomes-grid">
+      <div class="outcome-card reveal"><div class="outcome-num">01</div><p class="outcome-text">Tu <strong>propuesta de valor</strong> definida y practicada &mdash; en tus propias palabras.</p></div>
+      <div class="outcome-card reveal"><div class="outcome-num">02</div><p class="outcome-text">Tu <strong>pitch de ventas de 60 segundos</strong> listo para usar desde hoy.</p></div>
+      <div class="outcome-card reveal"><div class="outcome-num">03</div><p class="outcome-text">Tu <strong>perfil digital evaluado</strong> con pasos concretos y accionables de mejora.</p></div>
+      <div class="outcome-card reveal"><div class="outcome-num">04</div><p class="outcome-text">Tu <strong>cliente ideal identificado</strong> &mdash; qui&eacute;n es, d&oacute;nde est&aacute; y c&oacute;mo llegarle.</p></div>
+      <div class="outcome-card reveal"><div class="outcome-num">05</div><p class="outcome-text">Un <strong>mapa claro para Meta Ads</strong> &mdash; qu&eacute; necesitas antes de invertir un peso.</p></div>
+      <div class="outcome-card reveal"><div class="outcome-num">06</div><p class="outcome-text"><strong>Workbook digital PDF</strong> + acceso a la comunidad de Discord de G.ART.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORES -->
+<section class="section instructors-section" id="instructores">
+  <div class="container">
+    <p class="label reveal">Qui&eacute;nes te gu&iacute;an</p>
+    <div class="red-line reveal"></div>
+    <h2 class="title reveal">Los <span>Instructores</span></h2>
+    <p class="lead reveal">Profesionales en activo que trabajan en marketing, ventas y publicidad digital &mdash; no solo la ense&ntilde;an.</p>
+    <div class="instructors-grid">
+      <div class="instructor-card reveal">
+        <div class="instructor-avatar">&#x1F3AC;</div>
+        <div class="instructor-name">G.ART Media</div>
+        <div class="instructor-role">Producci&oacute;n &middot; Marketing Estrat&eacute;gico</div>
+        <p class="instructor-bio">Agencia de producci&oacute;n audiovisual, mercadeo y publicidad digital fundada en Puerto Rico. M&aacute;s de 100 marcas impactadas. Especialistas en contenido con prop&oacute;sito y estrategia real.</p>
+      </div>
+      <div class="instructor-card reveal">
+        <div class="instructor-avatar">&#x1F3E2;</div>
+        <div class="instructor-name">CAMINO</div>
+        <div class="instructor-role">Emprendimiento &middot; Desarrollo</div>
+        <p class="instructor-bio">Organizaci&oacute;n dedicada al desarrollo de emprendedores y peque&ntilde;os negocios en Puerto Rico. A&ntilde;os de experiencia conectando personas con herramientas reales de crecimiento.</p>
+      </div>
+      <div class="instructor-card reveal">
+        <div class="instructor-avatar">&#x2728;</div>
+        <div class="instructor-name">Espacio A</div>
+        <div class="instructor-role">Hub Creativo &middot; Demo Day</div>
+        <p class="instructor-bio">Espacio colaborativo sede del Demo Day presencial. Ambiente dise&ntilde;ado para la creatividad, la conexi&oacute;n y la presentaci&oacute;n profesional de ideas y proyectos reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="section journey-section">
+  <div class="container">
+    <p class="label reveal">Tu ruta de crecimiento</p>
+    <div class="red-line reveal"></div>
+    <h2 class="title reveal">La Intro Session es el <span>primer paso</span></h2>
+    <p class="lead reveal">Empieza gratis. Contin&uacute;a al ritmo que quieras.</p>
+    <div class="journey-track reveal">
+      <div class="journey-step active">
+        <div class="step-price free">GRATIS</div>
+        <div class="step-name">Intro Session<br><em style="color:var(--green);font-style:normal;font-size:.65rem;">&larr; Est&aacute;s aqu&iacute;</em></div>
+      </div>
+      <div class="journey-arrow">&rarr;</div>
+      <div class="journey-step">
+        <div class="step-price">$250</div>
+        <div class="step-name">M&oacute;dulo Individual<br><a href="#contacto" class="step-link">M&aacute;s info</a></div>
+      </div>
+      <div class="journey-arrow">&rarr;</div>
+      <div class="journey-step">
+        <div class="step-price">$650</div>
+        <div class="step-name">Programa Completo<br><a href="#contacto" class="step-link">M&aacute;s info</a></div>
+      </div>
+      <div class="journey-arrow">&rarr;</div>
+      <div class="journey-step">
+        <div class="step-price">$950</div>
+        <div class="step-name">VIP + Mentor&iacute;a<br><a href="#contacto" class="step-link">M&aacute;s info</a></div>
+      </div>
+    </div>
+    <p style="margin-top:1rem;font-size:.78rem;color:var(--gray);" class="reveal">Participantes de la Intro Session reciben acceso preferencial y condiciones especiales al Bootcamp completo.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <p class="label reveal">Preguntas frecuentes</p>
+    <div class="red-line reveal"></div>
+    <h2 class="title reveal">&iquest;Tienes <span>dudas?</span></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">&iquest;Realmente es 100% gratis?<div class="faq-icon">+</div></button>
+        <div class="faq-a">S&iacute;, completamente gratis. No hay costo oculto, no necesitas tarjeta de cr&eacute;dito y no hay compromiso de compra. La Intro Session es nuestra forma de presentarte la metodolog&iacute;a G.ART y demostrarte su valor antes de que decidas continuar.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">&iquest;Necesito experiencia previa en marketing o negocios?<div class="faq-icon">+</div></button>
+        <div class="faq-a">No. La sesi&oacute;n est&aacute; dise&ntilde;ada para personas que est&aacute;n comenzando su negocio, pensando en emprender, o que ya tienen un negocio y quieren mejorar su presencia digital. Solo necesitas ganas de aprender y ejecutar.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">&iquest;Qu&eacute; necesito para participar?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Solo necesitas una computadora o tel&eacute;fono con internet. Te enviamos el link de acceso por WhatsApp y email antes de la sesi&oacute;n, junto con el workbook digital.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">&iquest;Cu&aacute;ndo es la pr&oacute;xima sesi&oacute;n?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Las sesiones se programan seg&uacute;n demanda. Al registrarte, eres de los primeros en recibir la fecha y el link. Los cupos se asignan por orden de registro.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">&iquest;Qu&eacute; pasa despu&eacute;s de la Intro Session?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Recibir&aacute;s acceso a la comunidad de Discord de G.ART y podr&aacute;s inscribirte al Bootcamp completo con condiciones especiales. No hay ninguna obligaci&oacute;n, pero los que participan tienen prioridad en los cupos del programa.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">&iquest;Cu&aacute;l es la diferencia con el Bootcamp completo?<div class="faq-icon">+</div></button>
+        <div class="faq-a">La Intro Session es una muestra intensiva de 2&ndash;4 horas que cubre los 3 pilares de forma acelerada. El Bootcamp completo son 4 semanas con clases de 1 hora por semana, mentor&iacute;a personal, workbooks completos, Demo Day presencial y certificaci&oacute;n oficial.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO BOOTCAMP -->
+<section class="section-sm" id="contacto">
+  <div class="container">
+    <div class="contact-bootcamp reveal">
+      <p class="label" style="display:block;margin-bottom:.5rem;">Programas completos</p>
+      <h2 class="title">&iquest;Interesado en el <span>Bootcamp completo?</span></h2>
+      <p class="lead" style="text-align:center;margin:0 auto 2rem;">Si quieres saber m&aacute;s sobre los m&oacute;dulos individuales, el programa completo o el VIP con mentor&iacute;a, escr&iacute;benos directamente.</p>
+      <div class="contact-btns">
+        <a href="https://wa.me/17873086343" target="_blank" class="btn btn-green">&#x1F4AC; WhatsApp: 787-308-6343</a>
+        <a href="mailto:guillermo@gartmediapr.com" class="btn btn-outline">&#x2709; guillermo@gartmediapr.com</a>
+      </div>
+      <p class="contact-prices">M&oacute;dulo Individual $250 &middot; Programa Completo $650 &middot; VIP + Mentor&iacute;a $850&ndash;$950</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section form-section" id="registro">
+  <div class="container">
+    <div class="form-grid">
+      <div>
+        <p class="label reveal">Registro gratuito</p>
+        <div class="red-line reveal"></div>
+        <h2 class="title reveal">Reserva tu<br><span>lugar ahora</span></h2>
+        <p class="lead reveal">Cupos limitados. Reg&iacute;strate y te enviamos la fecha, el link y el workbook digital antes de la sesi&oacute;n.</p>
+        <ul class="form-perks reveal">
+          <li>Sesi&oacute;n 100% gratuita &mdash; sin costo, sin trampa</li>
+          <li>2 a 4 horas de aprendizaje y ejecuci&oacute;n real</li>
+          <li>Workbook digital PDF incluido</li>
+          <li>Acceso a la comunidad Discord de G.ART</li>
+          <li>Acceso preferencial al Bootcamp completo</li>
+          <li>Confirmaci&oacute;n por WhatsApp y email</li>
+        </ul>
+      </div>
+      <div class="form-card reveal">
+        <div id="form-container">
+          <h3>Dale Play.</h3>
+          <p class="form-subtitle">Completa tu info y reserva tu cupo.</p>
+          <form id="reg-form" onsubmit="handleSubmit(event)" novalidate>
+            <div class="field">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" placeholder="Tu nombre" required autocomplete="name"/>
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" placeholder="tu@email.com" required autocomplete="email"/>
+            </div>
+            <div class="field">
+              <label for="whatsapp">Tel&eacute;fono / WhatsApp *</label>
+              <input type="tel" id="whatsapp" placeholder="+1 (787) 000-0000" required autocomplete="tel"/>
+            </div>
+            <div class="field">
+              <label for="industria">Tipo de negocio o industria *</label>
+              <div class="select-wrap">
+                <select id="industria" required>
+                  <option value="" disabled selected>Selecciona una opci&oacute;n</option>
+                  <option>Retail / Tienda</option>
+                  <option>Servicios profesionales</option>
+                  <option>Alimentos y bebidas (Food &amp; Bev)</option>
+                  <option>Salud y bienestar</option>
+                  <option>Moda / Belleza</option>
+                  <option>Freelancer / Servicios creativos</option>
+                  <option>Arte / M&uacute;sica / Entretenimiento</option>
+                  <option>Tecnolog&iacute;a / Digital</option>
+                  <option>Educaci&oacute;n</option>
+                  <option>Todav&iacute;a no tengo negocio &mdash; quiero empezar</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Reservar Mi Lugar Gratis &rarr;</button>
+            <p class="form-note">Sin spam. Solo te contactamos para confirmarte la sesi&oacute;n.</p>
+          </form>
+        </div>
+        <div class="success-msg" id="success-msg">
+          <div class="icon">&#x1F3AF;</div>
+          <h3>&iexcl;Est&aacute;s Dentro!</h3>
+          <p>Recibimos tu registro. En breve recibir&aacute;s la confirmaci&oacute;n por WhatsApp y email con la fecha y el link de acceso.<br><br><strong style="color:var(--red);">Nos vemos en la Intro Session. Dale Play.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">G.<em>ART</em> MEDIA</div>
+      <p>Agencia de producci&oacute;n audiovisual,<br>mercadeo y publicidad digital.<br>Fundada en Puerto Rico.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegaci&oacute;n</h4>
+      <ul>
+        <li><a href="#programa">El Programa</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#instructores">Instructores</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#registro">Registro</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>El Bootcamp</h4>
+      <ul>
+        <li><a href="#contacto">M&oacute;dulo Individual &mdash; $250</a></li>
+        <li><a href="#contacto">Programa Completo &mdash; $650</a></li>
+        <li><a href="#contacto">VIP + Mentor&iacute;a &mdash; $850&ndash;$950</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>
+        &#x1F4F2; <a href="https://wa.me/17873086343">787-308-6343</a><br>
+        &#x2709; <a href="mailto:guillermo@gartmediapr.com">guillermo@gartmediapr.com</a><br>
+        &#x1F310; <a href="https://www.gartmedia.com" target="_blank">gartmedia.com</a><br>
+        &#x1F4F8; <a href="https://instagram.com/gartmediapr" target="_blank">@gartmediapr</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 G.ART Media &middot; En colaboraci&oacute;n con CAMINO y Espacio A</span>
+    <span style="color:var(--red);font-family:var(--fd);letter-spacing:.1em;">Dale Play.</span>
+  </div>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);io.unobserve(e.target);}});},{threshold:.08});
+reveals.forEach(el=>io.observe(el));
+
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--white)':'';});
+});
+
+function handleSubmit(e){
+  e.preventDefault();
+  const form=e.target;
+  const btn=form.querySelector('.btn-submit');
+  const fields=form.querySelectorAll('[required]');
+  let valid=true;
+  fields.forEach(f=>{f.style.borderColor='';if(!f.value.trim()){f.style.borderColor='var(--red)';valid=false;}});
+  if(!valid)return;
+  btn.textContent='Registrando...';
+  btn.disabled=true;
+  const data={nombre:document.getElementById('nombre').value,email:document.getElementById('email').value,whatsapp:document.getElementById('whatsapp').value,industria:document.getElementById('industria').value,timestamp:new Date().toISOString(),source:'GART_Intro_Session'};
+  console.log('Registration:',data);
+  setTimeout(()=>{
+    document.getElementById('form-container').style.display='none';
+    document.getElementById('success-msg').style.display='block';
+    document.getElementById('success-msg').scrollIntoView({behavior:'smooth',block:'center'});
+  },800);
+}
+</script>
+</body>
+</html>
